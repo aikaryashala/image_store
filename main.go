@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"image-store/db"
+	"image-store/handlers"
 	"log"
 	"net/http"
 )
@@ -17,6 +18,8 @@ func main() {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]string{"status": "ok"})
 	})
+
+	mux.HandleFunc("POST /api/images", handlers.UploadImage)
 
 	fmt.Println("Server starting on :8080")
 	log.Fatal(http.ListenAndServe(":8080", mux))
