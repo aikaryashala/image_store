@@ -5,6 +5,7 @@ import (
 	"image-store/db"
 	"io"
 	"net/http"
+	"strconv"
 	"time"
 )
 
@@ -57,4 +58,47 @@ func UploadImage(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusCreated)
 	json.NewEncoder(w).Encode(resp)
+}
+
+func ListImages(w http.ResponseWriter, r *http.Request) {
+	rows, err := db.DB.Query("SELECT id, name, content_type, size, created_at FROM images ORDER BY created_at DESC")
+	if err != nil {
+		http.Error(w, "Failed to list images", http.StatusInternalServerError)
+		return
+	}
+	defer rows.Close()
+
+	images := []ImageResponse{}
+	for rows.Next() {
+		var img ImageResponse
+		err := rows.Scan(&img.ID, &img.Name, &img.ContentType, &img.Size, &img.CreatedAt)
+		if err != nil {
+			http.Error(w, "Failed to scan image row", http.StatusInternalServerError)
+			return
+		}
+		images = append(images, img)
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(images)
+}
+
+func GetImage(w http.ResponseWriter, r *http.Request) {
+	idStr := r.PathValue("id")
+	id, err := strconv.ParseInt(idStr, 10, 64)
+	if err != nil {
+		http.Error(w, "Invalid image ID", http.StatusBadRequest)
+		return
+	}
+
+	var contentType string
+	var data []byte
+	err = db.DB.QueryRow("SELECT content_type, data FROM images WHERE id = ?", id).Scan(&contentType, &data)
+	if err != nil {
+		http.Error(w, "Image not found", http.StatusNotFound)
+		return
+	}
+
+	w.Header().Set("Content-Type", contentType)
+	w.Write(data)
 }

@@ -20,6 +20,8 @@ func main() {
 	})
 
 	mux.HandleFunc("POST /api/images", handlers.UploadImage)
+	mux.HandleFunc("GET /api/images", handlers.ListImages)
+	mux.HandleFunc("GET /api/images/{id}", handlers.GetImage)
 
 	fmt.Println("Server starting on :8080")
 	log.Fatal(http.ListenAndServe(":8080", mux))
