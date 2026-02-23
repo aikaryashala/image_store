@@ -1,0 +1,36 @@
+{
+  "cli_version": "0.4.5",
+  "checkpoint_id": "238fc99c728a",
+  "session_id": "16a3addb-8a63-4933-97e2-ea9e231290a4",
+  "strategy": "manual-commit",
+  "created_at": "2026-02-23T07:46:16.314258Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "db/db.go",
+    "go.sum",
+    "main.go"
+  ],
+  "agent": "Claude Code",
+  "turn_id": "a6abdcafdb15",
+  "transcript_identifier_at_start": "5df03db1-981e-4f0c-b467-d5657fec3f12",
+  "checkpoint_transcript_start": 94,
+  "transcript_lines_at_start": 94,
+  "token_usage": {
+    "input_tokens": 17,
+    "cache_creation_tokens": 1857,
+    "cache_read_tokens": 361604,
+    "output_tokens": 932,
+    "api_call_count": 11
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-02-23T07:46:16.26243Z",
+    "agent_lines": 40,
+    "human_added": 2,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 42,
+    "agent_percentage": 95.23809523809523
+  },
+  "transcript_path": ".claude/projects/-Users-rohinibarla-experiment-feb-2026-images/16a3addb-8a63-4933-97e2-ea9e231290a4.jsonl"
+}

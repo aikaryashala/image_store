@@ -1,0 +1,28 @@
+{
+  "cli_version": "0.4.5",
+  "checkpoint_id": "238fc99c728a",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "db/db.go",
+    "go.sum",
+    "main.go"
+  ],
+  "sessions": [
+    {
+      "metadata": "/23/8fc99c728a/0/metadata.json",
+      "transcript": "/23/8fc99c728a/0/full.jsonl",
+      "context": "/23/8fc99c728a/0/context.md",
+      "content_hash": "/23/8fc99c728a/0/content_hash.txt",
+      "prompt": "/23/8fc99c728a/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 17,
+    "cache_creation_tokens": 1857,
+    "cache_read_tokens": 361604,
+    "output_tokens": 932,
+    "api_call_count": 11
+  }
+}
