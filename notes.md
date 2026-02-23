@@ -42,3 +42,48 @@ This design protects old servers that don't know about CORS. They won't respond 
 - [Same-origin policy - MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy)
 - [Why Does CORS Exist? A Brief History](https://furkanbaytekin.dev/blogs/why-does-cors-exist-a-brief-history-of-cross-origin-policies)
 - [CORS and Preflight Requests - Baeldung](https://www.baeldung.com/cs/cors-preflight-requests)
+
+## Tailwind CSS and ShadCN UI Setup
+
+### Tailwind CSS v4 with Vite
+
+Tailwind v4 uses a Vite plugin instead of the old PostCSS config approach. Setup requires:
+- `npm install tailwindcss @tailwindcss/vite`
+- Add `tailwindcss()` to the Vite plugins array
+- Replace all default CSS with `@import "tailwindcss"` in `index.css`
+
+### ShadCN UI — Not a Traditional Library
+
+ShadCN is not an npm package you install. It's a collection of copy-paste components that live in your project's source code. This gives you full control to customize them. The `shadcn` CLI copies components into your project, but they can also be set up manually.
+
+### ShadCN Dependencies
+
+Four libraries that ShadCN components rely on:
+- **class-variance-authority (cva)** — defines component variants (e.g. button can be "default", "destructive", "outline"). You declare variant options and it generates the right class strings
+- **clsx** — conditionally joins class names together (e.g. `clsx("p-4", isActive && "bg-blue")`)
+- **tailwind-merge** — intelligently merges Tailwind classes so later classes win (e.g. `p-4` + `p-2` = `p-2`, not both applied)
+- **lucide-react** — icon library used by ShadCN components
+
+### The `cn()` Utility
+
+Every ShadCN component uses `cn()` from `src/lib/utils.ts`. It combines `clsx` + `tailwind-merge` so you can pass conditional classes and override defaults cleanly:
+```ts
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+```
+
+### CSS Theme Variables
+
+ShadCN uses CSS custom properties (`--color-primary`, `--color-destructive`, etc.) wrapped in `@theme inline` so Tailwind recognizes them as valid color values. Components reference these variables instead of hardcoded colors, making it easy to change the entire theme by updating a few CSS variables.
+
+### Path Alias `@/`
+
+Both TypeScript and Vite need to be configured separately for the `@/` import alias:
+- **tsconfig.app.json** — `baseUrl` + `paths` so TypeScript/IDE understands `@/` imports
+- **vite.config.ts** — `resolve.alias` so the bundler resolves `@/` to `./src/` at build time
+
+Without both configurations, either the editor would show errors or the build would fail.
