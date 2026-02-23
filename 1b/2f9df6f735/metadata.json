@@ -1,0 +1,27 @@
+{
+  "cli_version": "0.4.5",
+  "checkpoint_id": "1b2f9df6f735",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "frontend/src/App.tsx",
+    "frontend/src/components/ImageUpload.tsx"
+  ],
+  "sessions": [
+    {
+      "metadata": "/1b/2f9df6f735/0/metadata.json",
+      "transcript": "/1b/2f9df6f735/0/full.jsonl",
+      "context": "/1b/2f9df6f735/0/context.md",
+      "content_hash": "/1b/2f9df6f735/0/content_hash.txt",
+      "prompt": "/1b/2f9df6f735/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 194,
+    "cache_creation_tokens": 79330,
+    "cache_read_tokens": 5564008,
+    "output_tokens": 15826,
+    "api_call_count": 125
+  }
+}
