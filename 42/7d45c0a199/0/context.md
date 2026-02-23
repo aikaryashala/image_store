@@ -1,0 +1,24 @@
+# Session Context
+
+## User Prompts
+
+### Prompt 1
+
+I want to build an application to store images in database and retreive them. For DB want to use SQLite, later when deploying will use Supabase. For UI ShadCN and Tailwind. Backend using goLang. Need a plan with detailed small steps, so I can generate code for each step and them keep commiting them.
+
+### Prompt 2
+
+I want keep it minimal UI, should we go with Next.JS?
+
+### Prompt 3
+
+First let's commit the changes
+
+### Prompt 4
+
+[Request interrupted by user for tool use]
+
+### Prompt 5
+
+don't add co-authored part and commit the changes
+
