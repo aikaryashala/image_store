@@ -119,3 +119,25 @@ This avoids lifting the images state up to the parent or using a shared state li
 
 - `object-cover` — crops the image to fill its container without distortion (maintains aspect ratio, clips overflow)
 - `truncate` — adds `text-overflow: ellipsis` with `overflow: hidden` and `white-space: nowrap` to cut long filenames with `...`
+
+## Delete with Confirmation Dialog
+
+### Building a Modal Without Radix UI
+
+ShadCN normally uses Radix UI primitives for dialogs, but a simple modal can be built with plain React:
+- Conditionally render based on an `open` boolean — when false, return `null`
+- Backdrop: `fixed inset-0 bg-black/80` covers the screen, clicking it closes the dialog
+- Dialog box: centered with `left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2` — move to 50% from top-left of the viewport, then shift back by half its own width/height
+- `z-50` ensures the dialog renders above all other content
+
+### State as Both Data and UI Control
+
+`deleteTarget` stores the full `Image` object or `null`. This serves double duty:
+- **UI control**: `deleteTarget !== null` determines if the dialog is open
+- **Data**: provides the image name (for the confirmation message) and id (for the DELETE request)
+
+This is a common React pattern — using a single piece of state to control both what to show and what data to act on, instead of having separate `isOpen` and `selectedImage` states.
+
+### Reusing Fetch Logic
+
+`fetchImages` was extracted from inside `useEffect` into a standalone function so both the initial load/refresh effect and `handleDelete` can call it. Functions defined inside `useEffect` are scoped to that effect and can't be called from event handlers.
