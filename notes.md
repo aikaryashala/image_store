@@ -87,3 +87,35 @@ Both TypeScript and Vite need to be configured separately for the `@/` import al
 - **vite.config.ts** — `resolve.alias` so the bundler resolves `@/` to `./src/` at build time
 
 Without both configurations, either the editor would show errors or the build would fail.
+
+## Image Upload and Gallery Components
+
+### Upload Component — FormData and Multipart Uploads
+
+The browser automatically sets the `Content-Type` header to `multipart/form-data` with the correct boundary when you pass a `FormData` object to `fetch`. You should NOT set the Content-Type header manually — the browser needs to generate the boundary string that separates the parts.
+
+The file is appended under the key `"image"` in FormData, which matches what the Go handler expects (`r.FormFile("image")`).
+
+### Gallery Component — Serving Images from the API
+
+Each `<img>` tag has `src={API_URL}/api/images/${img.id}`. The browser makes a GET request to our Go endpoint, which responds with raw image bytes and the correct Content-Type header. The browser renders the image natively — no Base64 encoding or Blob URLs needed.
+
+### Refresh Pattern — Counter as useEffect Dependency
+
+The problem: after uploading, the gallery needs to re-fetch the image list.
+
+The solution: a simple counter pattern:
+- `refreshKey` state in App starts at `0`
+- `onUploadSuccess` increments it: `setRefreshKey((k) => k + 1)`
+- `ImageGallery` has `refreshKey` in its `useEffect` dependency array — when the value changes, the effect re-runs and fetches fresh data
+
+This avoids lifting the images state up to the parent or using a shared state library. The gallery owns its own data fetching, and the parent just signals "something changed, refresh."
+
+### Responsive Grid with Tailwind
+
+`grid-cols-2 md:grid-cols-3 lg:grid-cols-4` — Tailwind's responsive prefixes (`md:`, `lg:`) apply styles at different breakpoints. This gives 2 columns on mobile, 3 on medium screens, 4 on large screens — all in a single class string.
+
+### CSS Utilities for Images
+
+- `object-cover` — crops the image to fill its container without distortion (maintains aspect ratio, clips overflow)
+- `truncate` — adds `text-overflow: ellipsis` with `overflow: hidden` and `white-space: nowrap` to cut long filenames with `...`
