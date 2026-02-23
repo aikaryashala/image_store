@@ -1,0 +1,34 @@
+{
+  "cli_version": "0.4.5",
+  "checkpoint_id": "9be5efa14d97",
+  "session_id": "16a3addb-8a63-4933-97e2-ea9e231290a4",
+  "strategy": "manual-commit",
+  "created_at": "2026-02-23T09:06:46.852859Z",
+  "branch": "main",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "frontend/public/vite.svg",
+    "frontend/src/App.tsx",
+    "frontend/src/assets/react.svg"
+  ],
+  "agent": "Claude Code",
+  "turn_id": "31b2a4bc33ce",
+  "transcript_identifier_at_start": "39a11588-150a-47b1-b3c2-2ea60aef7d91",
+  "token_usage": {
+    "input_tokens": 237,
+    "cache_creation_tokens": 87438,
+    "cache_read_tokens": 7494294,
+    "output_tokens": 19910,
+    "api_call_count": 150
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-02-23T09:06:46.602042Z",
+    "agent_lines": 19,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 19,
+    "agent_percentage": 100
+  },
+  "transcript_path": ".claude/projects/-Users-rohinibarla-experiment-feb-2026-images/16a3addb-8a63-4933-97e2-ea9e231290a4.jsonl"
+}

@@ -1,0 +1,28 @@
+{
+  "cli_version": "0.4.5",
+  "checkpoint_id": "9be5efa14d97",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "frontend/public/vite.svg",
+    "frontend/src/App.tsx",
+    "frontend/src/assets/react.svg"
+  ],
+  "sessions": [
+    {
+      "metadata": "/9b/e5efa14d97/0/metadata.json",
+      "transcript": "/9b/e5efa14d97/0/full.jsonl",
+      "context": "/9b/e5efa14d97/0/context.md",
+      "content_hash": "/9b/e5efa14d97/0/content_hash.txt",
+      "prompt": "/9b/e5efa14d97/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 237,
+    "cache_creation_tokens": 87438,
+    "cache_read_tokens": 7494294,
+    "output_tokens": 19910,
+    "api_call_count": 150
+  }
+}
